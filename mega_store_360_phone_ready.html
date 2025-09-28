@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEGA STORE 360 (Phone‑Ready)</title>
+  <meta name="theme-color" content="#161B22">
+  <link rel="apple-touch-icon" href="https://placehold.co/192x192/c43ad6/FFFFFF?text=M">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--border:#30363d}
+    body{font-family:'Outfit',sans-serif;background:#0D1117;color:#c9d1d9}
+    .gradient-text{background:linear-gradient(90deg,#30CFD0,#c43ad6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .card{background:#161B22;border:1px solid var(--border);transition:transform .25s ease,box-shadow .25s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+    .btn-amazon{background:linear-gradient(90deg,#FF9900,#F0C14B);color:#111}
+    .btn-amazon:hover{box-shadow:0 0 18px rgba(255,153,0,.45);transform:scale(1.03)}
+    .btn-admin{background:#8B5CF6}
+    .btn-edit{background:#3B82F6}
+    .btn-delete{background:#EF4444}
+    .btn-gray{background:#374151}
+    .btn-gray:hover{background:#4B5563}
+    .modal{background:rgba(13,17,23,.8);backdrop-filter:blur(6px)}
+    .file-input-label{background:#374151;color:#fff;padding:.5rem 1rem;border-radius:.375rem;cursor:pointer}
+    .file-input-label:hover{background:#4B5563}
+    ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#161B22}::-webkit-scrollbar-thumb{background:#30363d;border-radius:10px}::-webkit-scrollbar-thumb:hover{background:#586069}
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Header -->
+  <header class="bg-[#161B22]/80 backdrop-blur-lg sticky top-0 z-40 border-b border-[#30363d]">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <div class="flex items-center gap-3">
+          <svg class="w-12 h-12" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#30CFD0"/><stop offset="100%" style="stop-color:#c43ad6"/></linearGradient></defs>
+            <circle cx="50" cy="50" r="46" fill="#161B22" stroke="url(#logoGradient)" stroke-width="8"/><text x="50" y="55" font-family="Outfit, sans-serif" font-size="40" font-weight="900" fill="url(#logoGradient)" text-anchor="middle" alignment-baseline="middle">J_A</text>
+          </svg>
+          <h1 class="text-3xl md:text-5xl font-black gradient-text">MEGA STORE 360</h1>
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="settings-toggle" title="Configuración" class="text-gray-400 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 3a1.5 1.5 0 012.5 0l.37.64a1.5 1.5 0 001.28.74h.74a1.5 1.5 0 011.5 1.5v.74a1.5 1.5 0 00.74 1.28l.64.37a1.5 1.5 0 010 2.5l-.64.37a1.5 1.5 0 00-.74 1.28v.74a1.5 1.5 0 01-1.5 1.5h-.74a1.5 1.5 0 00-1.28.74l-.37.64a1.5 1.5 0 01-2.5 0l-.37-.64a1.5 1.5 0 00-1.28-.74h-.74a1.5 1.5 0 01-1.5-1.5v-.74a1.5 1.5 0 00-.74-1.28L4.8 12.5a1.5 1.5 0 010-2.5l.64-.37a1.5 1.5 0 00.74-1.28V7.61a1.5 1.5 0 011.5-1.5h.74a1.5 1.5 0 001.28-.74l.37-.64z"/></svg>
+          </button>
+          <button id="admin-toggle" title="Modo Administrador" class="text-gray-400 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Controls -->
+    <div class="mb-6 p-4 bg-[#161B22] border border-[#30363d] rounded-lg flex flex-col sm:flex-row gap-3 items-center">
+      <input type="search" id="search-input" placeholder="🔍 Buscar productos..." class="w-full sm:flex-1 bg-[#0D1117] border border-[#30363d] rounded-md px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-[#30CFD0]">
+      <select id="category-filter" class="w-full sm:w-56 bg-[#0D1117] border border-[#30363d] rounded-md px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-[#30CFD0]">
+        <option value="all">Todas las Categorías</option>
+      </select>
+      <button id="import-btn" class="btn-gray text-white font-bold py-2 px-4 rounded-md w-full sm:w-auto">Importar JSON</button>
+      <button id="export-btn" class="btn-gray text-white font-bold py-2 px-4 rounded-md w-full sm:w-auto">Exportar JSON</button>
+      <input type="file" id="file-input" accept="application/json" class="hidden">
+    </div>
+
+    <!-- Admin Controls -->
+    <div id="admin-controls" class="hidden mb-6">
+      <button id="add-product-btn" class="btn-admin text-white font-bold py-2 px-6 rounded-lg shadow-lg hover:shadow-xl transition-all w-full sm:w-auto">+ Agregar Producto Nuevo</button>
+    </div>
+
+    <!-- Grid -->
+    <div id="product-grid" class="grid gap-6 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <!-- Cards here -->
+    </div>
+
+    <p class="text-xs text-gray-400 mt-6">Como Afiliado de Amazon, gano por compras que cumplan los requisitos. Los precios pueden cambiar sin previo aviso.</p>
+  </main>
+
+  <!-- Product Modal -->
+  <div id="product-modal" class="fixed inset-0 modal z-50 hidden items-center justify-center p-4">
+    <div class="card w-full max-w-2xl max-h-[90vh] flex flex-col rounded-xl overflow-hidden">
+      <div class="flex justify-between items-center p-6 border-b border-[#30363d]">
+        <h2 id="modal-title" class="text-2xl font-bold gradient-text">Agregar Producto</h2>
+        <button id="close-modal-btn" class="text-gray-400 hover:text-white text-3xl">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto flex-grow">
+        <form id="product-form" class="space-y-4">
+          <input type="hidden" id="product-id">
+          <div>
+            <label class="block text-sm text-gray-400">Nombre del Producto</label>
+            <input type="text" id="product-name" required class="mt-1 block w-full bg-[#0D1117] border border-[#30363d] rounded-md p-2 text-white">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400">Categoría</label>
+            <input type="text" id="product-category" required class="mt-1 block w-full bg-[#0D1117] border border-[#30363d] rounded-md p-2 text-white">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm text-gray-400">Precio (ej. 49.99)</label>
+              <input type="number" step="0.01" id="product-price" required class="mt-1 block w-full bg-[#0D1117] border border-[#30363d] rounded-md p-2 text-white">
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400">Rating (0–5)</label>
+              <input type="number" step="0.1" max="5" min="0" id="product-rating" required class="mt-1 block w-full bg-[#0D1117] border border-[#30363d] rounded-md p-2 text-white">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400">URL de la Imagen (o sube un archivo abajo)</label>
+            <input type="text" id="product-imageUrl" required class="mt-1 block w-full bg-[#0D1117] border border-[#30363d] rounded-md p-2 text-white" placeholder="https://...">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400">O subir archivo</label>
+            <div class="mt-2 flex items-center gap-4">
+              <label for="product-imageFile" class="file-input-label">Seleccionar archivo</label>
+              <input type="file" id="product-imageFile" accept="image/*" class="hidden">
+              <img id="image-preview" src="" alt="Vista previa" class="h-16 w-16 object-cover rounded-md hidden bg-[#0D1117]">
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400">URL de Afiliado o Búsqueda Amazon</label>
+            <input type="url" id="product-affiliateUrl" required class="mt-1 block w-full bg-[#0D1117] border border-[#30363d] rounded-md p-2 text-white" placeholder="https://www.amazon.com/...">
+            <p class="text-xs text-gray-500 mt-1">Tu etiqueta <code>?tag=</code> se añadirá automáticamente a todos los enlaces.</p>
+          </div>
+        </form>
+      </div>
+      <div class="p-6 border-t border-[#30363d] bg-[#0D1117]">
+        <button id="save-product-btn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg transition-colors">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="fixed inset-0 modal z-50 hidden items-center justify-center p-4">
+    <div class="card w-full max-w-lg rounded-xl overflow-hidden">
+      <div class="flex justify-between items-center p-6 border-b border-[#30363d]">
+        <h2 class="text-2xl font-bold gradient-text">Configuración</h2>
+        <button id="close-settings-btn" class="text-gray-400 hover:text-white text-3xl">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="block text-sm text-gray-400">Etiqueta de Afiliado de Amazon</label>
+          <input id="affiliate-tag" class="mt-1 w-full bg-[#0D1117] border border-[#30363d] rounded-md p-2 text-white" placeholder="kaninosabioan-20">
+          <p class="text-xs text-gray-500 mt-1">Se añade a todos los enlaces como <code>?tag=TU_TAG</code>.</p>
+        </div>
+        <div>
+          <label class="block text-sm text-gray-400">YouTube (opcional)</label>
+          <input id="youtube-url" class="mt-1 w-full bg-[#0D1117] border border-[#30363d] rounded-md p-2 text-white" placeholder="http://www.youtube.com/@SABIDURIAANIMAL86">
+        </div>
+      </div>
+      <div class="p-6 border-t border-[#30363d] bg-[#0D1117] flex gap-3">
+        <button id="save-settings-btn" class="flex-1 bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 rounded-lg">Guardar</button>
+        <button id="clear-data-btn" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-lg">Borrar datos locales</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-[#161B22] border-t border-[#30363d] mt-12">
+    <div class="container mx-auto py-6 px-4 text-center text-gray-500">
+      <p>&copy; <span id="year"></span> MEGA STORE 360. Todos los derechos reservados.</p>
+      <a id="yt-link" href="http://www.youtube.com/@SABIDURIAANIMAL86" target="_blank" rel="noopener" class="inline-block mt-3 bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg">Canal de YouTube</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ----- State -----
+      let products = [];
+      let adminMode = false;
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      const els = {
+        productGrid: document.getElementById('product-grid'),
+        searchInput: document.getElementById('search-input'),
+        categoryFilter: document.getElementById('category-filter'),
+        adminToggle: document.getElementById('admin-toggle'),
+        adminControls: document.getElementById('admin-controls'),
+        addProductBtn: document.getElementById('add-product-btn'),
+        productModal: document.getElementById('product-modal'),
+        closeModalBtn: document.getElementById('close-modal-btn'),
+        productForm: document.getElementById('product-form'),
+        modalTitle: document.getElementById('modal-title'),
+        saveProductBtn: document.getElementById('save-product-btn'),
+        imageFileInput: document.getElementById('product-imageFile'),
+        imageUrlInput: document.getElementById('product-imageUrl'),
+        imagePreview: document.getElementById('image-preview'),
+        importBtn: document.getElementById('import-btn'),
+        exportBtn: document.getElementById('export-btn'),
+        fileInput: document.getElementById('file-input'),
+        settingsToggle: document.getElementById('settings-toggle'),
+        settingsModal: document.getElementById('settings-modal'),
+        closeSettingsBtn: document.getElementById('close-settings-btn'),
+        saveSettingsBtn: document.getElementById('save-settings-btn'),
+        clearDataBtn: document.getElementById('clear-data-btn'),
+        affiliateTagInput: document.getElementById('affiliate-tag'),
+        youtubeUrlInput: document.getElementById('youtube-url'),
+        ytLink: document.getElementById('yt-link'),
+      };
+
+      // ----- Sample data (first run) -----
+      const initialProducts = [
+        { id: 21, name: "Cama Ortopédica para Perro", category: "Mascotas", price: 55.99, rating: 4.9, imageUrl: "https://images.pexels.com/photos/7210748/pexels-photo-7210748.jpeg?auto=compress&cs=tinysrgb&w=400", affiliateUrl: "https://www.amazon.com/s?k=orthopedic+dog+bed" },
+        { id: 22, name: "Fuente de Agua para Gato", category: "Mascotas", price: 32.50, rating: 4.7, imageUrl: "https://images.pexels.com/photos/12870535/pexels-photo-12870535.jpeg?auto=compress&cs=tinysrgb&w=400", affiliateUrl: "https://www.amazon.com/s?k=cat+water+fountain" },
+        { id: 101, name: "Consola PlayStation 5", category: "Tecnología", price: 499.99, rating: 4.9, imageUrl: "https://images.pexels.com/photos/9378051/pexels-photo-9378051.jpeg?auto=compress&cs=tinysrgb&w=400", affiliateUrl: "https://www.amazon.com/s?k=playstation+5" },
+        { id: 45, name: "Apple MacBook Air M2", category: "Tecnología", price: 999.00, rating: 4.9, imageUrl: "https://images.pexels.com/photos/1294886/pexels-photo-1294886.jpeg?auto=compress&cs=tinysrgb&w=400", affiliateUrl: "https://www.amazon.com/s?k=macbook+air+m2" },
+        { id: 39, name: "Esterilla de Yoga Antideslizante", category: "Deportes", price: 28.99, rating: 4.8, imageUrl: "https://images.pexels.com/photos/4056535/pexels-photo-4056535.jpeg?auto=compress&cs=tinysrgb&w=400", affiliateUrl: "https://www.amazon.com/s?k=yoga+mat" },
+      ];
+
+      // ----- Storage helpers -----
+      const LS_KEYS = {
+        products: 'megaStoreProducts',
+        affiliateTag: 'megaStoreAffiliateTag',
+        youtube: 'megaStoreYouTube',
+      };
+      const getProducts = () => {
+        try { return JSON.parse(localStorage.getItem(LS_KEYS.products) || '[]'); } catch { return []; }
+      };
+      const setProducts = (arr) => localStorage.setItem(LS_KEYS.products, JSON.stringify(arr));
+      const getAffiliateTag = () => (localStorage.getItem(LS_KEYS.affiliateTag) || '').trim();
+      const setAffiliateTag = (t) => localStorage.setItem(LS_KEYS.affiliateTag, (t||'').trim());
+      const getYouTube = () => localStorage.getItem(LS_KEYS.youtube) || 'http://www.youtube.com/@SABIDURIAANIMAL86';
+      const setYouTube = (u) => localStorage.setItem(LS_KEYS.youtube, u || '');
+
+      // ----- URL helper to append tag -----
+      function withAffiliateTag(url, tag){
+        try {
+          const u = new URL(url);
+          if (tag) {
+            // preserve existing params
+            const sp = u.searchParams;
+            sp.set('tag', tag);
+            u.search = sp.toString();
+          }
+          return u.toString();
+        } catch {
+          // if invalid URL (shouldn't happen), return as is
+          return url;
+        }
+      }
+
+      // ----- Render -----
+      function renderProducts(){
+        const searchTerm = els.searchInput.value.toLowerCase();
+        const selectedCategory = els.categoryFilter.value;
+        const tag = getAffiliateTag();
+
+        const filtered = products.filter(p =>
+          (p.name.toLowerCase().includes(searchTerm) || p.category.toLowerCase().includes(searchTerm)) &&
+          (selectedCategory === 'all' || p.category === selectedCategory)
+        );
+
+        els.productGrid.innerHTML = '';
+        if (!filtered.length){
+          els.productGrid.innerHTML = '<p class="col-span-full text-center text-gray-400">No se encontraron productos.</p>';
+          return;
+        }
+
+        filtered.forEach(p => {
+          const stars = '⭐'.repeat(Math.round(p.rating)) + '✩'.repeat(5 - Math.round(p.rating));
+          const adminButtons = adminMode ? `
+            <div class="absolute top-2 right-2 flex gap-2">
+              <button class="edit-btn btn-edit p-2 rounded-full text-white shadow-lg" data-id="${p.id}" aria-label="Editar">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L14.732 3.732z"/></svg>
+              </button>
+              <button class="delete-btn btn-delete p-2 rounded-full text-white shadow-lg" data-id="${p.id}" aria-label="Eliminar">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </div>` : '';
+
+          const link = withAffiliateTag(p.affiliateUrl, tag);
+          els.productGrid.insertAdjacentHTML('beforeend', `
+            <div class="card rounded-lg overflow-hidden flex flex-col p-4 relative">
+              ${adminButtons}
+              <div class="bg-[#0D1117] rounded-md mb-4 aspect-square flex items-center justify-center">
+                <img src="${p.imageUrl}" alt="${p.name}" class="w-full h-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/400x400/161B22/FFFFFF?text=Imagen+no+disponible';">
+              </div>
+              <div class="flex flex-col flex-grow">
+                <span class="text-xs text-gray-500 font-semibold">${p.category.toUpperCase()}</span>
+                <h3 class="text-lg font-bold text-gray-200 mt-1 flex-grow">${p.name}</h3>
+                <div class="flex items-center mt-2">
+                  <span class="text-yellow-400 text-sm">${stars}</span>
+                  <span class="text-gray-400 text-xs ml-2">(${p.rating})</span>
+                </div>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="text-2xl font-black text-white">$${Number(p.price).toFixed(2)}</span>
+                  <a href="${link}" target="_blank" rel="noopener noreferrer" class="btn-amazon text-sm font-bold py-2 px-3 rounded-md">Ver en Amazon</a>
+                </div>
+              </div>
+            </div>
+          `);
+        });
+      }
+
+      function populateCategories(){
+        const cats = [...new Set(products.map(p => p.category))].sort();
+        els.categoryFilter.innerHTML = '<option value="all">Todas las Categorías</option>';
+        cats.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c; opt.textContent = c;
+          els.categoryFilter.appendChild(opt);
+        });
+      }
+
+      function openProductModal(product=null){
+        els.productForm.reset();
+        els.imagePreview.classList.add('hidden'); els.imagePreview.src='';
+        document.getElementById('product-affiliateUrl').value = product ? product.affiliateUrl : 'https://www.amazon.com';
+        if (product){
+          els.modalTitle.textContent = 'Editar Producto';
+          document.getElementById('product-id').value = product.id;
+          document.getElementById('product-name').value = product.name;
+          document.getElementById('product-category').value = product.category;
+          document.getElementById('product-price').value = product.price;
+          document.getElementById('product-rating').value = product.rating;
+          els.imageUrlInput.value = product.imageUrl;
+          if (product.imageUrl){ els.imagePreview.src = product.imageUrl; els.imagePreview.classList.remove('hidden'); }
+        } else {
+          els.modalTitle.textContent = 'Agregar Producto';
+          document.getElementById('product-id').value = '';
+        }
+        els.productModal.classList.remove('hidden'); els.productModal.classList.add('flex');
+      }
+      function closeProductModal(){ els.productModal.classList.add('hidden'); els.productModal.classList.remove('flex'); }
+
+      function toggleAdmin(){ adminMode = !adminMode; els.adminControls.classList.toggle('hidden'); els.adminToggle.classList.toggle('text-purple-400', adminMode); renderProducts(); }
+
+      // ----- Settings -----
+      function openSettings(){
+        els.affiliateTagInput.value = getAffiliateTag();
+        els.youtubeUrlInput.value = getYouTube();
+        els.settingsModal.classList.remove('hidden'); els.settingsModal.classList.add('flex');
+      }
+      function closeSettings(){ els.settingsModal.classList.add('hidden'); els.settingsModal.classList.remove('flex'); }
+      function saveSettings(){
+        setAffiliateTag(els.affiliateTagInput.value.trim());
+        setYouTube(els.youtubeUrlInput.value.trim());
+        els.ytLink.href = getYouTube();
+        closeSettings();
+        renderProducts();
+      }
+
+      // ----- Import/Export -----
+      function exportJSON(){
+        const blob = new Blob([JSON.stringify(products,null,2)], {type:'application/json'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'products.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+      function importJSON(file){
+        const fr = new FileReader();
+        fr.onload = () => {
+          try{
+            const data = JSON.parse(fr.result);
+            if (Array.isArray(data)){
+              products = data;
+              setProducts(products);
+              populateCategories(); renderProducts();
+              alert('Productos importados.');
+            } else alert('El JSON debe ser un array de productos.');
+          }catch{ alert('JSON inválido.');}
+        };
+        fr.readAsText(file);
+      }
+
+      // ----- Listeners -----
+      els.searchInput.addEventListener('input', renderProducts);
+      els.categoryFilter.addEventListener('change', renderProducts);
+      els.adminToggle.addEventListener('click', toggleAdmin);
+      els.addProductBtn.addEventListener('click', () => openProductModal());
+      els.closeModalBtn.addEventListener('click', closeProductModal);
+      els.productModal.addEventListener('click', e => { if (e.target === els.productModal) closeProductModal(); });
+      els.imageFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const dataUrl = ev.target.result;
+          els.imageUrlInput.value = dataUrl;
+          els.imagePreview.src = dataUrl;
+          els.imagePreview.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+      els.productForm.addEventListener('submit', e => e.preventDefault());
+      els.saveProductBtn.addEventListener('click', () => {
+        const id = document.getElementById('product-id').value;
+        const newP = {
+          id: id ? parseInt(id) : Date.now(),
+          name: document.getElementById('product-name').value.trim(),
+          category: document.getElementById('product-category').value.trim(),
+          price: parseFloat(document.getElementById('product-price').value),
+          rating: parseFloat(document.getElementById('product-rating').value),
+          imageUrl: document.getElementById('product-imageUrl').value.trim(),
+          affiliateUrl: document.getElementById('product-affiliateUrl').value.trim(),
+        };
+        if (!newP.name || !newP.affiliateUrl || !newP.imageUrl){ alert('Completa nombre, URL de afiliado e imagen.'); return; }
+        if (id){ products = products.map(p => p.id === newP.id ? newP : p); } else { products.unshift(newP); }
+        setProducts(products); populateCategories(); renderProducts(); closeProductModal();
+      });
+
+      els.importBtn.addEventListener('click', () => els.fileInput.click());
+      els.fileInput.addEventListener('change', (e) => { const f = e.target.files[0]; if (f) importJSON(f); e.target.value=''; });
+      els.exportBtn.addEventListener('click', exportJSON);
+
+      els.settingsToggle.addEventListener('click', openSettings);
+      els.closeSettingsBtn.addEventListener('click', closeSettings);
+      els.saveSettingsBtn.addEventListener('click', saveSettings);
+      els.clearDataBtn.addEventListener('click', () => {
+        if (confirm('Esto borrará productos y configuración guardados en este dispositivo.')){
+          localStorage.removeItem(LS_KEYS.products);
+          localStorage.removeItem(LS_KEYS.affiliateTag);
+          localStorage.removeItem(LS_KEYS.youtube);
+          products = initialProducts.slice();
+          setProducts(products);
+          els.ytLink.href = getYouTube();
+          renderProducts(); populateCategories();
+          closeSettings();
+        }
+      });
+
+      // ----- Init -----
+      products = getProducts();
+      if (!products.length){ products = initialProducts.slice(); setProducts(products); }
+      els.ytLink.href = getYouTube();
+      populateCategories(); renderProducts();
+    });
+  </script>
+</body>
+</html>
